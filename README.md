@@ -8,6 +8,10 @@ This repo is a fork of cedricp/pydPiper repository and makes display work Volumi
 
 ## How to install
 
+First, install Volumio4 with the standard installation and configure it at your needs. 
+
+Once it is done, you can go on with pydPiper installation in a ssh session (you will need ot authorize ssh first).
+
 You'll need python3 and some of its components :
 * Install necessary packages
   
