@@ -1,9 +1,8 @@
-# This is a fork for Volumio 3!!
+# This is a fork for Volumio 4!!
 
-The original project is located at https://github.com/dhrone/pydPiper
-This repo tries to make work Volumio 3 with a HD44780 16x2 lines (for my need)
-Winstar OLED 16x2 also reported as working
-I removed the docker system to make it lightweight
+The original project is located at https://github.com/dhrone/pydPiper. Unfortunatly, it is not maintained anymore and is not compatible with Python 3.
+cedricp has done a great job in updating the code for Python 3 and making the configuration for Volumio3 and the OLED 2x16 lines.
+This repo is a fork of cedricp/pydPiper repository and makes display work Volumio 4 with a RASPDAC with Winstar OLED 16x2 lines 
 
 ## How to install
 
