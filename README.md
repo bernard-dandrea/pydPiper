@@ -1,23 +1,40 @@
 # This is a fork for Volumio 4!!
 
 The original project is located at https://github.com/dhrone/pydPiper. Unfortunatly, it is not maintained anymore and is not compatible with Python 3.
+
 cedricp has done a great job in updating the code for Python 3 and making the configuration for Volumio3 and the OLED 2x16 lines.
+
 This repo is a fork of cedricp/pydPiper repository and makes display work Volumio 4 with a RASPDAC with Winstar OLED 16x2 lines 
 
 ## How to install
 
 You'll need python3 and some of its components :
 * Install necessary packages
-`sudo apt-get install python3 python3-pip netcat`
-* clone this project in /home/volumio
+  
+`sudo apt update`<br>
+`sudo apt install -y git python3 python3-pip python3-venv netcat-openbsd`
+
+* clone this project in /home/volumio : 
+
+`git clone https://github.com/cedricp/pydPiper.git ~/pydPiper`<br>
+`cd ~/pydPiper`
+
+* Create a virtual environment for Python 3
+
+`python3 -m venv .venv`<br>
+`source .venv/bin/activate`
+
 * Install python modules
-`cd ~/volumio/pydPiper`
-`pip3 install -r requirements.txt`
+
+`cd ~/volumio/pydPiper`<br>
+`pip install --upgrade pip`<br>
+`if [ -f requirements.txt ]; then`<br>
+`  pip install -r requirements.txt`<br>
+`fi`<br>
 
 test it with
 
-`cd ~/pydPiper`
-
+`cd ~/pydPiper`<br>
 `python3 -m app.pydPiper`
 
 to auto start the module, copy `pydpiper.service` to `/etc/systemd/system`
