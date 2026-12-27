@@ -98,9 +98,12 @@ class music_controller(threading.Thread):
         if u"rune" in self.servicelist and len(self.servicelist) > 1:
             logging.critical(u"Rune service can only be used alone")
             raise RuntimeError(u"Rune service can only be used alone")
-        if u"volumio" in self.servicelist and len(self.servicelist) > 1:
-            logging.critical(u"Volumio service can only be used alone")
-            raise RuntimeError(u"Volumio service can only be used alone")
+        volumio_services = {u"volumio2", u"volumio3", u"volumio4"}
+        if any(s.lower() in volumio_services for s in self.servicelist) and len(self.servicelist) > 1:
+            msg = f"Volumio service can only be used alone (servicelist={self.servicelist!r})"
+            logging.critical(msg)
+            raise RuntimeError(msg)
+
 
         musicservice = None
         for s in self.servicelist:
@@ -110,6 +113,8 @@ class music_controller(threading.Thread):
                     musicservice = sources.musicdata_volumio.musicdata_volumio2(self.musicqueue, pydPiper_config.VOLUMIO_SERVER, pydPiper_config.VOLUMIO_PORT, exitapp )
                 elif s == u"volumio3":
                     musicservice = sources.musicdata_volumio.musicdata_volumio3(self.musicqueue, pydPiper_config.VOLUMIO_SERVER, pydPiper_config.VOLUMIO_PORT, exitapp )
+                elif s == u"volumio4":
+                    musicservice = sources.musicdata_volumio.musicdata_volumio4(self.musicqueue, pydPiper_config.VOLUMIO_SERVER, pydPiper_config.VOLUMIO_PORT, exitapp )
                 else:
                     logging.debug(u"Unsupported music service {0} requested".format(s))
                     continue
@@ -598,9 +603,9 @@ if __name__ == '__main__':
     loggingPIL.setLevel( logging.WARN )
 
     try:
-        opts, args = getopt.getopt(sys.argv[1:],u"d:",[u"driver=",u"devicetype=",u"width=",u"height=","rs=","e=","d4=","d5=","d6=","d7=","i2caddress=","i2cport=" ,u"wapi=", u"wlocale=", u"timezone=", u"temperature=", u"lms",u"mpd",u"spop",u"rune",u"volumio",u"pages=", u"lmsplayer=", u"showupdates"])
+        opts, args = getopt.getopt(sys.argv[1:],u"d:",[u"driver=",u"devicetype=",u"width=",u"height=","rs=","e=","d4=","d5=","d6=","d7=","i2caddress=","i2cport=" ,u"wapi=", u"wlocale=", u"timezone=", u"temperature=", u"lms",u"mpd",u"spop",u"rune",u"volumio2",u"volumio3",u"volumio4",u"pages=", u"lmsplayer=", u"showupdates"])
     except getopt.GetoptError:
-        print (u'pydPiper.py -d <driver> --devicetype <devicetype (for LUMA devices)> --width <width in pixels> --height <height in pixels> --rs <rs> --e <e> --d4 <d4> --d5 <d5> --d6 <d6> --d7 <d7> --i2caddress <i2c address> --i2cport <i2c port> --wapi <weather underground api key> --wlocale <weather location> --timezone <timezone> --temperature <fahrenheit or celsius> --mpd --spop --lms --rune --volumio --pages <pagefile> --lmsplayer <mac address of lms player> --showupdates')
+        print (u'pydPiper.py -d <driver> --devicetype <devicetype (for LUMA devices)> --width <width in pixels> --height <height in pixels> --rs <rs> --e <e> --d4 <d4> --d5 <d5> --d6 <d6> --d7 <d7> --i2caddress <i2c address> --i2cport <i2c port> --wapi <weather underground api key> --wlocale <weather location> --timezone <timezone> --temperature <fahrenheit or celsius> --mpd --spop --lms --rune --volumio2 --volumio3 --volumio4 --pages <pagefile> --lmsplayer <mac address of lms player> --showupdates')
         sys.exit(2)
 
     services_list = [ ]
@@ -670,8 +675,12 @@ if __name__ == '__main__':
             pydPiper_config.LMS_PLAYER = arg
         elif opt in (u"--rune"):
             services_list.append(u'rune')
-        elif opt in (u"--volumio"):
-            services_list.append(u'volumio')
+        elif opt in (u"--volumio2"):
+            services_list.append(u'volumio2')
+        elif opt in (u"--volumio3"):
+            services_list.append(u'volumio3')
+        elif opt in (u"--volumio4"):
+            services_list.append(u'volumio4')
         elif opt in (u"--pages"):
             pagefile = arg
         elif opt in (u"--showupdates"):
