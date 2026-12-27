@@ -4,7 +4,7 @@ The original project is located at https://github.com/dhrone/pydPiper. Unfortuna
 
 cedricp has done a great job in updating the code for Python 3 and making the configuration for Volumio3 and the OLED 2x16 lines.
 
-This repo is a fork of cedricp/pydPiper repository and makes display work Volumio 4 with a RASPDAC with Winstar OLED 16x2 lines 
+This repo is a fork of cedricp/pydPiper repository and makes display work for Volumio 4 with a RASPDAC with Winstar OLED 16x2 lines 
 
 ## How to install
 
@@ -21,27 +21,32 @@ You'll need python3 and some of its components :
 * clone this project in /home/volumio : 
 
 `git clone https://github.com/bernard-dandrea/pydPiper.git ~/pydPiper`<br>
-`cd ~/pydPiper`
 
 * Create a virtual environment for Python 3
 
+`cd ~/pydPiper`<br>
 `python3 -m venv .venv`<br>
 `source .venv/bin/activate`
 
 * Install python modules
 
-`cd ~/volumio/pydPiper`<br>
 `pip install --upgrade pip`<br>
-`if [ -f requirements.txt ]; then`<br>
-`  pip install -r requirements.txt`<br>
-`fi`<br>
+`pip install -r requirements.txt`<br>
 
 test it with
 
 `cd ~/pydPiper`<br>
 `python3 -m app.pydPiper`
 
-to auto start the module, copy `pydpiper.service` to `/etc/systemd/system`
+It should work directly with a standard installation of volumio4 and a winstar 2x16 OLED display found on RASPDAC of first generation (as on the photo).
+
+If it does not work, look at the log displayed by the program.
+
+You may have to adapt the configuration file `~/pydPiper/pydPiper.cfg` if you have a different OLED display. Also, you can change the informations displayed by updating the page file configured in the pydPiper.cfg file.
+
+For that, look at the documenttion provided below which comes from the dhrone/pydPiper pinitial project.
+
+To auto start the display module, copy `pydpiper.service` to `/etc/systemd/system` and then
 
 reload systemctl :
 `systemctl daemon-reload`
@@ -52,7 +57,7 @@ check with :
 Enable it at startup :
 `systemctl enable pydpiper.service`
 
-# pydPiper ![splash](app/displays/images/pydPiper_splash.png)
+# Documentation of pydPiper ![splash](app/displays/images/pydPiper_splash.png)
 
 A python program written for the Raspberry Pi that controls small LCD and OLED screens for music distributions like Volumio, MoodeAudio, and Max2Play.
 
