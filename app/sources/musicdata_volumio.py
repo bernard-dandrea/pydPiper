@@ -83,6 +83,7 @@ class musicdata_volumiobase(musicdata.musicdata):
 				self.musicdata[u'stream'] = streamval
 
 			self.musicdata[u'artist'] = status[u'artist'] if u'artist' in status else u""
+           
 			self.musicdata[u'title'] = status[u'title'] if u'title' in status else u""
 			self.musicdata[u'uri'] = status[u'uri'] if u'uri' in status else u""
 			self.musicdata[u'bitdepth'] = status[u'bitdepth'] if u'bitdepth' in status else u""
@@ -179,6 +180,68 @@ class musicdata_volumiobase(musicdata.musicdata):
 							self.musicdata[u'my_name'] = list[i][u'name'] if u'name' in list[i] else u""
 						return
 
+class musicdata_volumio4(musicdata_volumiobase):
+	sio = socketio.Client()
+
+	def __init__(self, q, server=u'localhost', port=3000, exitapp = [ False ] ):
+		self.init_callbacks()
+		super(musicdata_volumio4, self).__init__(q)
+
+	def run(self):
+		print("Connected to Volumio Web Service")
+		# Try to keep connection alive
+		while 1:
+			try:
+				self.sio.connect(f"http://{self.server}:{self.port}")
+			except Exception as e:
+				logging.warning(u"Failed to connect to Volumio: %s", e)
+				time.sleep(2)
+				continue
+			if self.sio.connected:
+				logging.info("Connected to Volumio4")
+			while self.sio.connected:
+				self.sio.sleep(seconds=1)
+				self.sio.emit(u'getQueue', '')
+				self.sio.emit(u'getState', '')
+				if self.exitapp[0]:
+					return
+			logging.info("Not connected, trying to reconnect....")
+			time.sleep(2)
+			if self.exitapp[0]:
+				return
+
+	def init_callbacks(self):
+		@self.sio.event
+		def connect():
+			logging.debug(u"Connected to Volumio Web Service")
+			self.sio.emit(u'getQueue', '')
+			self.sio.emit(u'getState', '')
+
+		@self.sio.event
+		def GetState(data):
+			on_GetState_response(data)
+
+		@self.sio.event
+		def pushState(data):
+			self.on_state_response(data)
+
+		@self.sio.event
+		def pushMultiRoomDevices(data):
+			self.on_multiroomdevices_response(data)
+
+		@self.sio.event
+		def pushQueue(data):
+			self.on_queue_response(data)
+
+		@self.sio.event
+		def disconnect():
+			print('disconnected from server')
+
+		@self.sio.event
+		def connect_error(*args):
+			logging.warning(u"Connection error to Volumio Web Service: %s", args)
+	
+
 class musicdata_volumio3(musicdata_volumiobase):
 	sio = socketio.Client()
 
@@ -190,7 +253,12 @@ class musicdata_volumio3(musicdata_volumiobase):
 		print("Connected to Volumio Web Service")
 		# Try to keep connection alive
 		while 1:
-			self.sio.connect(f"http://{self.server}:{self.port}")
+			try:
+				self.sio.connect(f"http://{self.server}:{self.port}")
+			except Exception as e:
+				logging.warning(u"Failed to connect to Volumio: %s", e)
+				time.sleep(2)
+				continue
 			if self.sio.connected:
 				logging.info("Connected to Volumio3")
 			while self.sio.connected:
@@ -231,12 +299,10 @@ class musicdata_volumio3(musicdata_volumiobase):
 		def disconnect():
 			print('disconnected from server')
 
-		@self.sio.event
-		def connect_error():
-			print('disconnected from server')
-			time.sleep(2)
-			self.sio.connect(f"http://{self.server}:{self.port}")
-	
+		@self.sio.event@self.sio.event
+		def connect_error(*args):
+			logging.warning(u"Connection error to Volumio Web Service: %s", args)
+    
 
 class musicdata_volumio2(musicdata_volumiobase):
 	def __init__(self, q, server=u'localhost', port=3000, exitapp = [ False ] ):
