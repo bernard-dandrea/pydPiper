@@ -20,7 +20,7 @@ You'll need python3 and some of its components :
 
 * clone this project in /home/volumio : 
 
-`git clone https://github.com/cedricp/pydPiper.git ~/pydPiper`<br>
+`git clone https://github.com/bernard-dandrea/pydPiper.git ~/pydPiper`<br>
 `cd ~/pydPiper`
 
 * Create a virtual environment for Python 3
