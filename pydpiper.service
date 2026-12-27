@@ -1,13 +1,19 @@
 [Unit]
-Description=LCD server for music player
+Description=pydPiper OLED Display Service for Volumio
+
 
 [Service]
 # Command to execute when the service is started
 # Wait port 3000 to be available
 ExecStartPre=/bin/sh -c "while ! /bin/nc -z localhost 3000 ; do sleep 1 ; done"
-ExecStart=/usr/bin/python3 -m app.pydPiper
 WorkingDirectory=/home/volumio/pydPiper
+Type=simple
 User=volumio
+Group=gpio
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/volumio/pydPiper/.venv/bin/python -m app.pydPiper
+Restart=always
+RestartSec=5
 
 [Install]
 WantedBy = multi-user.target
