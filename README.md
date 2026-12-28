@@ -49,7 +49,7 @@ You may have to adapt the configuration file `~/pydPiper/pydPiper.cfg` if you ha
 
 To auto start the display module, 
 
-`cp pydpiper.service /etc/systemd/system/pydpiper.service`<br>
+`cp ~/pydPiper/pydpiper.service /etc/systemd/system/pydpiper.service`<br>
 `systemctl daemon-reload`<br>
 `systemctl enable pydpiper.service`<br>
 `systemctl start pydpiper.service`<br>
