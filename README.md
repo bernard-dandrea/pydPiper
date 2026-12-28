@@ -54,8 +54,12 @@ To auto start the display module,
 `sudo systemctl enable pydpiper.service`<br>
 `sudo systemctl start pydpiper.service`<br>
 
+![status](docs/status.png)
+
 check with :
 `sudo systemctl status pydpiper.service`<br>
+
+![raspdac](docs/raspdac.jpg)
 
 Following all these steps, OLED display should show the music played by Volumio. 
 
