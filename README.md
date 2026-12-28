@@ -47,16 +47,17 @@ If it does not work, look at the log displayed by the program.
 
 You may have to adapt the configuration file `~/pydPiper/pydPiper.cfg` if you have a different OLED display (`pages_raspac_80x16.py` is used in the provided configuration file). Also, you can change the informations displayed by updating the page file configured in the pydPiper.cfg file. For that, look at the documentation provided in doc directory which comes from the dhrone/pydPiper initial project.
 
-To auto start the display module, copy `pydpiper.service` to `/etc/systemd/system` and then
+To auto start the display module, 
 
-reload systemctl :
+`cp pydpiper.service /etc/systemd/system/pydpiper.service`<br>
 `systemctl daemon-reload`<br>
-start the service :
+`systemctl enable pydpiper.service`<br>
 `systemctl start pydpiper.service`<br>
+
 check with :
 `systemctl status pydpiper.service`<br>
-Enable it at startup :
-`systemctl enable pydpiper.service`<br>
+
+Following all these steps, OLED display should show the music played by Volumio. 
 
 # Initial documentation of pydPiper ![splash](app/displays/images/pydPiper_splash.png)
 
