@@ -49,13 +49,13 @@ You may have to adapt the configuration file `~/pydPiper/pydPiper.cfg` if you ha
 
 To auto start the display module, 
 
-`cp ~/pydPiper/pydpiper.service /etc/systemd/system/pydpiper.service`<br>
-`systemctl daemon-reload`<br>
-`systemctl enable pydpiper.service`<br>
-`systemctl start pydpiper.service`<br>
+`sudo cp ~/pydPiper/pydpiper.service /etc/systemd/system/pydpiper.service`<br>
+`sudo systemctl daemon-reload`<br>
+`sudo systemctl enable pydpiper.service`<br>
+`sudo systemctl start pydpiper.service`<br>
 
 check with :
-`systemctl status pydpiper.service`<br>
+`sudo systemctl status pydpiper.service`<br>
 
 Following all these steps, OLED display should show the music played by Volumio. 
 
