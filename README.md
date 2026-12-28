@@ -10,7 +10,7 @@ This repo is a fork of cedricp/pydPiper repository and makes display work for Vo
 
 First, install Volumio 4 with the standard installation and configure it at your needs. 
 
-Once it is done, you can go on with pydPiper installation in a ssh session (you will need ot authorize ssh first).
+Once it is done, you can go on with pydPiper installation in a ssh session (you will need ot authorize ssh first in http://volumio/DEV/ , ssh access codes volumio/volumio).
 
 * If necessary, install git and then clone this project in /home/volumio :
 
