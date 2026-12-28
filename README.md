@@ -22,7 +22,8 @@ Once it is done, you can go on with pydPiper installation in a ssh session (you 
 * Install Python3 and necessary packages:
   
 `sudo apt update`<br>
-`sudo apt install -y git python3 python3-pip python3-venv netcat-openbsd`
+`sudo apt install -y git python3 python3-pip python3-venv netcat-openbsd`<br>
+`sudo apt install -y liblgpio-dev python3-lgpio swig`
 
 * Create a virtual environment for Python 3
 
